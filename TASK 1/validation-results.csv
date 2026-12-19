@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Status OK; 160 rows split 128 train / 32 test; contract becomes contract_Quarterly and contract_Annual; no issues,"status=OK; train=128 rows, test=32 rows; no issues; columns=['row_id', 'customer_id', 'tenure_months', 'monthly_charge', 'tickets', 'churn', 'contract_Quarterly', 'contract_Annual']",PASS,"console output + train.csv, test.csv, clean-table.csv"
+T02,Missing or empty input,Status STOPPED; 1 missing value reported in tenure_months; nothing filled silently,status=STOPPED; ['MISSING: tenure_months has 1 missing value(s)']; no value was filled,PASS,test_inputs/test_missing.csv (row 5 tenure_months blank)
+T03,Constraint violation,Status STOPPED; rule flagged: tickets must be >= 0,status=STOPPED; ['RULE: tickets must be >= 0 (1 row(s) violate)'],PASS,test_inputs/test_violation.csv (row 5 tickets = -3)
